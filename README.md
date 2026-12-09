@@ -45,6 +45,23 @@ it fails without touching the calendar and GitHub emails you.
   without the pitch number). Grounds that aren't listed show the Full-Time name with no map pin;
   the run log lists them.
 
+## Bins calendar
+
+The Greater Cambridge bin collection feed has no alerts, and iPhone Calendar won't let you add
+alerts to a subscribed calendar. `build_bins.py` re-publishes that feed with an alert at 7pm the
+evening before each collection.
+
+**Subscribe:** `webcal://bizley92.github.io/milton-a-calendar/bins.ics` (turn **Remove Alerts** off,
+as above, and unsubscribe from the council's own link so collections don't show twice)
+
+- The council's feed URL contains the property's UPRN, so it lives in the `BIN_FEED_URL` repository
+  secret (Settings → Secrets and variables → Actions), not in this public repo.
+- Each event keeps only the date and bin type: no address or council IDs are published.
+- `.github/workflows/update-bins.yml` runs every morning, on demand (Actions → *Update bins calendar*
+  → *Run workflow*), and whenever the script changes. If the feed can't be read or comes back empty,
+  it fails without touching `docs/bins.ics`.
+- Alert time and wording: constants at the top of `build_bins.py`.
+
 ## Run locally
 
 ```sh
